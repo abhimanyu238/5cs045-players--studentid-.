@@ -13,7 +13,7 @@ exit;
 	JOIN exam_players 
 	ON exam_cities.city_id=exam_players.city_id';
 	$PlayerAndCities= $pdo->query($sql)->fetchAll();
-	$Cities= $pdo->query('SELECT *FROM exam_players')->fetchAll();
+	$Cities= $pdo->query('SELECT *FROM exam_cities')->fetchAll();
 }
 catch(PDOException $e){
 exit($e->getMessage());
@@ -32,22 +32,18 @@ exit($e->getMessage());
 <form method="post"> 
   playerName: <input type="text" id="" name="player_name"><br>	
   Age: <input type="number" id="" name="age"><br>
-  CityID: <input type="number" id="" name="city_id">
+  CityID: <input type="number" id="" name="city_id" >
   <button type="submit">Add</button>
-
-<?php foreach ($Cities as $C) { ?>   
-<option value="<?=htmlspecialchars($C['city_id'])?>"><?=htmlspecialchars($C['player_name'])?></option>       
-      <?php } ?>
 </form>
 <table>
 	
 	<table>    
 	  <tr><th>player_name</th><th>age</th><th>city_id</th></tr>  
-	    <?php foreach ($PlayerAndCities as $C) {?>      
-	        <tr><td><?=htmlspecialchars($C['player_name'])?></td> 
-	         <td><?=htmlspecialchars($C['age'])?></td> 
-	          <td><?=htmlspecialchars($C['city_id'])?></td> 
-	          <td><a href="add.php">add</a>     
+	    <?php foreach ($PlayerAndCities as $Cd) {?>      
+	        <tr><td><?=htmlspecialchars($Cd['player_name'])?></td> 
+	         <td><?=htmlspecialchars($Cd['age'])?></td> 
+	          <td><?=htmlspecialchars($Cd['city_name'])?></td> 
+	             
 	               
 	              
 	                        </td>      
